@@ -59,60 +59,41 @@ public class FileManager {
         return books;
     }
 
-    // Save borrower records
-    public static void saveBorrowers(
-            ArrayList<Borrower> borrowers) throws IOException {
+        // Save student records
+    public static void saveStudents(ArrayList<Student> students)
+            throws IOException {
 
         new File("data").mkdirs();
 
-        PrintWriter writer =
-            new PrintWriter(new FileWriter("data/borrowers.txt"));
-
-        for (Borrower b : borrowers) {
-            writer.println(
-                b.getBorrowerId() + "|" +
-                b.getName() + "|" +
-                b.getBookId()
-            );
+        try (PrintWriter writer =
+                 new PrintWriter(new FileWriter("data/students.txt"))) {
+            for (Student s : students) {
+                writer.println(s.getStudentId() + "|" +
+                               s.getName() + "|" +
+                               s.getPhoneNumber());
+            }
         }
-
-        writer.close();
     }
 
-    // Load borrower records
-    public static ArrayList<Borrower> loadBorrowers()
-            throws IOException {
+    // Load student records
+    public static ArrayList<Student> loadStudents() throws IOException {
 
-        ArrayList<Borrower> borrowers = new ArrayList<>();
-        File file = new File("data/borrowers.txt");
+        ArrayList<Student> students = new ArrayList<>();
+        File file = new File("data/students.txt");
 
         if (!file.exists()) {
-            return borrowers;
+            return students;
         }
 
-        BufferedReader reader =
-            new BufferedReader(new FileReader(file));
-
-        String line;
-
-        while ((line = reader.readLine()) != null) {
-            String[] data = line.split("\\|");
-
-            Borrower b = new Borrower(
-                Integer.parseInt(data[0]),
-                data[1],
-                Integer.parseInt(data[2])
-            );
-
-            borrowers.add(b);
+        try (BufferedReader reader =
+                 new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split("\\|", -1);
+                students.add(new Student(
+                    Integer.parseInt(data[0]), data[1], data[2]));
+            }
         }
-
-        reader.close();
-        return borrowers;
+        return students;
     }
-
-	public static ArrayList<Student> loadStudents() {
-		
-		return null;
-	}
-
+}
