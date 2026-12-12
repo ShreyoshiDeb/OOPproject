@@ -94,7 +94,7 @@ public class Main {
         frame.add(panel, BorderLayout.CENTER);
 
         // Output Area
-        output = new JTextArea();
+        output = new JTextArea(12, 50);
         output.setEditable(false);
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
 
